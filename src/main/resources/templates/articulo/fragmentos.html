@@ -1,0 +1,278 @@
+
+<!-- Fragmento #1. Agregar Artículo -->
+<head>
+<section th:fragment="agregar" class="container mt-4">
+
+    <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+            <h4>[[#{articulo.agregar}]]</h4>
+        </div>
+
+        <div class="card-body">
+            <form th:action="@{/articulo/guardar}" method="post">
+
+                <div class="mb-3">
+                    <label>[[#{articulo.categoria}]]</label>
+                    <select name="categoria.idCategoria" class="form-select" required>
+                        <option th:each="c : ${categorias}"
+                                th:value="${c.idCategoria}">
+                            [[${c.descripcion}]]
+                        </option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label>[[#{articulo.plataforma}]]</label>
+                    <select name="plataforma.idPlataforma" class="form-select" required>
+                        <option th:each="p : ${plataformas}"
+                                th:value="${p.idPlataforma}">
+                            [[${p.descripcion}]]
+                        </option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label>[[#{articulo.descripcion}]]</label>
+                    <input type="text" name="descripcion" class="form-control" required/>
+                </div>
+
+                <div class="mb-3">
+                    <label>[[#{articulo.detalle}]]</label>
+                    <textarea name="detalle" class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label>[[#{articulo.precio}]]</label>
+                    <input type="number" name="precio" class="form-control" min="0" step="0.01" required/>
+                </div>
+
+                <div class="mb-3">
+                    <label>[[#{articulo.existencias}]]</label>
+                    <input type="number" name="existencias" class="form-control" min="0" required/>
+                </div>
+
+                <div class="mb-3">
+                    <label>[[#{articulo.imagen}]]</label>
+                    <input type="text" name="rutaImagen" class="form-control"/>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input type="checkbox" name="destacado" class="form-check-input"/>
+                    <label class="form-check-label">[[#{articulo.destacado}]]</label>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input type="checkbox" name="activo" class="form-check-input" checked/>
+                    <label class="form-check-label">[[#{articulo.activo}]]</label>
+                </div>
+
+                <button type="submit" class="btn btn-danger">
+                    [[#{accion.guardar}]]
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+</section>
+<!-- Fragmento #2. Listado de Artículos -->
+<section th:fragment="listado" class="container mt-4">
+
+    <div class="card">
+        <div class="card-header">
+            <h4>[[#{articulo.listado}]]</h4>
+        </div>
+
+        <div class="card-body">
+            <p>
+                [[#{articulo.total}]]:
+                <strong th:text="${totalArticulos}"></strong>
+            </p>
+
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>[[#{articulo.descripcion}]]</th>
+                        <th>[[#{articulo.precio}]]</th>
+                        <th>[[#{articulo.existencias}]]</th>
+                        <th>[[#{articulo.categoria}]]</th>
+                        <th>[[#{articulo.plataforma}]]</th>
+                        <th>[[#{articulo.activo}]]</th>
+                        <th>[[#{articulo.destacado}]]</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="a : ${articulos}">
+                        <td th:text="${a.idArticulo}"></td>
+                        <td th:text="${a.descripcion}"></td>
+                        <td th:text="${#numbers.formatCurrency(a.precio)}"></td>
+                        <td th:text="${a.existencias}"></td>
+                        <td th:text="${a.categoria.descripcion}"></td>
+                        <td th:text="${a.plataforma.descripcion}"></td>
+                        <td>
+                            <span th:text="${a.activo} ? #{estado.activa} : #{estado.inactiva}"></span>
+                        </td>
+                        <td>
+                            <span th:text="${a.destacado} ? 'Sí' : 'No'"></span>
+                        </td>
+                        <td>
+                            <a class="btn btn-warning btn-sm"
+                               th:href="@{/articulo/modificar/{id}(id=${a.idArticulo})}">
+                                [[#{accion.actualizar}]]
+                            </a>
+
+                            <button type="button"
+                                    class="btn btn-danger btn-sm"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#confirmModal"
+                                    th:data-bs-id="${a.idArticulo}"
+                                    th:data-bs-descripcion="${a.descripcion}">
+                                [[#{accion.eliminar}]]
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- Fragmento #3. Editar Artículo -->
+<section th:fragment="editar" class="container mt-4">
+
+    <div class="card border-warning">
+        <div class="card-header bg-warning">
+            <h4>[[#{articulo.modificar}]]</h4>
+        </div>
+
+        <div class="card-body">
+            <form th:action="@{/articulo/guardar}"
+                  th:object="${articulo}"
+                  method="post">
+
+                <input type="hidden" th:field="*{idArticulo}"/>
+
+                <div class="mb-3">
+                    <label>[[#{articulo.categoria}]]</label>
+                    <select th:field="*{categoria.idCategoria}" class="form-select" required>
+                        <option th:each="c : ${categorias}"
+                                th:value="${c.idCategoria}">
+                            [[${c.descripcion}]]
+                        </option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label>[[#{articulo.plataforma}]]</label>
+                    <select th:field="*{plataforma.idPlataforma}" class="form-select" required>
+                        <option th:each="p : ${plataformas}"
+                                th:value="${p.idPlataforma}">
+                            [[${p.descripcion}]]
+                        </option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label>[[#{articulo.descripcion}]]</label>
+                    <input class="form-control" th:field="*{descripcion}" required/>
+                </div>
+
+                <div class="mb-3">
+                    <label>[[#{articulo.detalle}]]</label>
+                    <textarea class="form-control" rows="3" th:field="*{detalle}"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label>[[#{articulo.precio}]]</label>
+                    <input type="number" class="form-control" min="0" step="0.01" th:field="*{precio}" required/>
+                </div>
+
+                <div class="mb-3">
+                    <label>[[#{articulo.existencias}]]</label>
+                    <input type="number" class="form-control" min="0" th:field="*{existencias}" required/>
+                </div>
+
+                <div class="mb-3">
+                    <label>[[#{articulo.imagen}]]</label>
+                    <input class="form-control" th:field="*{rutaImagen}"/>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input type="checkbox" class="form-check-input" th:field="*{destacado}"/>
+                    <label class="form-check-label">[[#{articulo.destacado}]]</label>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input type="checkbox" class="form-check-input" th:field="*{activo}"/>
+                    <label class="form-check-label">[[#{articulo.activo}]]</label>
+                </div>
+
+                <a class="btn btn-secondary" th:href="@{/articulo/listado}">
+                    [[#{accion.regresar}]]
+                </a>
+
+                <button class="btn btn-warning" type="submit">
+                    [[#{accion.guardar}]]
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+</section>
+
+<!-- Fragmento #4. Confirmación para eliminar un artículo -->
+<section th:fragment="confirmarEliminar">
+    <div class="modal fade"
+         id="confirmModal"
+         tabindex="-1"
+         aria-labelledby="modalLabel"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <form th:action="@{/articulo/eliminar}" method="post">
+                    <input type="hidden" name="idArticulo" id="modalId"/>
+
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title" id="modalLabel">
+                            [[#{accion.confirmar}]]
+                        </h5>
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Cerrar">
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+                        <p>
+                            [[#{accion.confirmar.texto1}]]
+                            <strong id="modalDescripcion"></strong>?
+                        </p>
+                        <p>[[#{accion.confirmar.texto2}]]</p>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-danger">
+                            [[#{accion.eliminar}]]
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                            [[#{accion.cerrar}]]
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</section>

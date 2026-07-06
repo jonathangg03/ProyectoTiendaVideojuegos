@@ -1,0 +1,192 @@
+
+<!-- Fragmento #1. Agregar Categoría -->
+
+<section th:fragment="agregar" class="container mt-4">
+
+    <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+            <h4>[[#{categoria.agregar}]]</h4>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/categoria/guardar}" method="post">
+                <div class="mb-3">
+                    <label>[[#{categoria.descripcion}]]</label>
+                    <input class="form-control"
+                           type="text"
+                           name="descripcion"
+                           required/>
+                </div>
+                <div class="mb-3">
+                    <label>[[#{categoria.imagen}]]</label>
+                    <input class="form-control"
+                           type="text"
+                           name="rutaImagen"/>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="activo"
+                           checked/>
+                    <label class="form-check-label">
+                        [[#{categoria.activo}]]
+                    </label>
+                </div>
+                <button class="btn btn-danger"
+                        type="submit">
+                    [[#{accion.guardar}]]
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Fragmento #2. Listado-->
+
+<section th:fragment="listado" class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h4>[[#{categoria.listado}]]</h4>
+        </div>
+        <div class="card-body">
+            <p>
+                [[#{categoria.total}]]:
+                <strong th:text="${totalCategorias}"></strong>
+            </p>
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>[[#{categoria.descripcion}]]</th>
+                        <th>[[#{categoria.imagen}]]</th>
+                        <th>[[#{categoria.activo}]]</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="c : ${categorias}">
+                        <td th:text="${c.idCategoria}"></td>
+                        <td th:text="${c.descripcion}"></td>
+                        <td>
+                            <img th:if="${c.rutaImagen!=null}"
+                                 th:src="${c.rutaImagen}"
+                                 width="70"/>
+                        </td>
+                        <td>
+                            <span th:text="${c.activo} ?
+                                  #{estado.activa} :
+                                  #{estado.inactiva}">
+                            </span>
+                        </td>
+                        <td>
+                            <a class="btn btn-warning btn-sm"
+                               th:href="@{/categoria/modificar/{id}(id=${c.idCategoria})}">
+                                [[#{accion.actualizar}]]
+                            </a>
+
+                            <button type="button"
+                                    class="btn btn-danger btn-sm"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#confirmModal"
+                                    th:data-bs-id="${c.idCategoria}"
+                                    th:data-bs-descripcion="${c.descripcion}">
+                                [[#{accion.eliminar}]]
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Fragmento #3. Editar -->
+
+<section th:fragment="editar"
+         class="container mt-4">
+    <div class="card border-warning">
+        <div class="card-header bg-warning">
+            <h4>[[#{categoria.modificar}]]</h4>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/categoria/guardar}"
+                  th:object="${categoria}"
+                  method="post">
+                <input type="hidden"
+                       th:field="*{idCategoria}"/>
+                <div class="mb-3">
+                    <label>[[#{categoria.descripcion}]]</label>
+                    <input class="form-control"
+                           th:field="*{descripcion}"/>
+                </div>
+                <div class="mb-3">
+                    <label>[[#{categoria.imagen}]]</label>
+                    <input class="form-control"
+                           th:field="*{rutaImagen}"/>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input"
+                           th:field="*{activo}"/>
+                    <label class="form-check-label">
+                        [[#{categoria.activo}]]
+                    </label>
+                </div>
+                <a class="btn btn-secondary"
+                   th:href="@{/categoria/listado}">
+                    [[#{accion.regresar}]]
+                </a>
+                <button class="btn btn-warning"
+                        type="submit">
+                    [[#{accion.guardar}]]
+
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Fragmento #4. Confirmación para eliminar una categoría. -->
+<section th:fragment="confirmarEliminar">
+    <div class="modal fade"
+         id="confirmModal"
+         tabindex="-1"
+         aria-labelledby="modalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form th:action="@{/categoria/eliminar}" method="post">
+                    <input type="hidden" name="idCategoria" id="modalId"/>
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title" id="modalLabel">
+                            [[#{accion.confirmar}]]
+                        </h5>
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Cerrar">
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <p>
+                            [[#{accion.confirmar.texto1}]]
+                            <strong id="modalDescripcion"></strong>?
+                        </p>
+                        <p>[[#{accion.confirmar.texto2}]]</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-danger">
+                            [[#{accion.eliminar}]]
+                        </button>
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                            [[#{accion.cerrar}]]
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+   
+</section>
+</html>

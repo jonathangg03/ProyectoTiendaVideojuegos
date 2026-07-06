@@ -1,0 +1,40 @@
+body {
+    background: linear-gradient(#aa1b0d, #080808);
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.navbar-levelup {
+    background-color: #050505;
+}
+
+.logo-text {
+    color: #e60012 !important;
+    font-weight: bold;
+}
+
+.contenedor-principal {
+    min-height: 70vh;
+    padding-top: 40px;
+}
+
+.panel-levelup {
+    background-color: #222;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 10px #000;
+}
+
+.btn-levelup {
+    background-color: #6178bd;
+    color: white;
+    border: none;
+}
+
+.btn-levelup:hover {
+    background-color: #4c63a3;
+    color: white;
+}
+
+
+

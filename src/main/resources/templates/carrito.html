@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body class="bg-dark text-white">
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<main class="container mt-5 text-center">
+
+    <div class="card bg-black text-white border-danger p-5">
+
+        <h1 class="text-danger">
+            [[#{carrito.titulo}]]
+        </h1>
+
+        <p class="lead mt-3">
+            [[#{carrito.descripcion}]]
+        </p>
+
+        <p>
+            [[#{carrito.proximamente}]]
+        </p>
+
+        <a th:href="@{/catalogo}" class="btn btn-danger mt-3">
+            [[#{carrito.seguir}]]
+        </a>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body class="bg-dark text-white">
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<main class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card bg-black text-white border-danger">
+                <div class="card-header bg-danger">
+                    <h4 class="mb-0">[[#{registro.titulo}]]</h4>
+                </div>
+
+                <div class="card-body">
+                    <form th:action="@{/catalogo}" method="get">
+
+                        <div class="mb-3">
+                            <label>[[#{registro.nombre}]]</label>
+                            <input type="text" class="form-control"/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>[[#{registro.correo}]]</label>
+                            <input type="email" class="form-control"/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>[[#{registro.password}]]</label>
+                            <input type="password" class="form-control"/>
+                        </div>
+
+                        <button class="btn btn-danger w-100" type="submit">
+                            [[#{registro.crear}]]
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body class="bg-dark text-white">
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<main class="container-fluid p-0">
+
+    <!-- Hero principal -->
+    <section class="text-center text-white py-5"
+             style="background: linear-gradient(135deg,#0b0b0b,#7a0000);
+             min-height:420px;
+             display:flex;
+             align-items:center;">
+
+        <div class="container">
+
+            <h1 class="display-3 fw-bold text-danger">
+                [[#{index.bienvenida}]]
+            </h1>
+
+            <p class="lead mt-3">
+                [[#{index.descripcion}]]
+            </p>
+
+            <div class="mt-4">
+
+                <a th:href="@{/catalogo}"
+                   class="btn btn-danger btn-lg me-2">
+                    [[#{index.explorar}]]
+                </a>
+
+                <a th:href="@{/registro}"
+                   class="btn btn-outline-light btn-lg">
+                    [[#{plantilla.registro}]]
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Sección de categorías principales -->
+    <section class="container mt-5">
+
+        <h2 class="text-danger mb-4">
+            [[#{index.levelup}]]
+        </h2>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card bg-black text-white border-danger h-100">
+
+                    <div class="card-body text-center">
+
+                        <i class="fa-solid fa-gamepad fa-3x text-danger mb-3"></i>
+
+                        <h5>
+                            [[#{index.videojuegos}]]
+                        </h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card bg-black text-white border-danger h-100">
+
+                    <div class="card-body text-center">
+
+                        <i class="fa-solid fa-tv fa-3x text-danger mb-3"></i>
+
+                        <h5>
+                            [[#{index.consolas}]]
+                        </h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card bg-black text-white border-danger h-100">
+
+                    <div class="card-body text-center">
+
+                        <i class="fa-solid fa-headset fa-3x text-danger mb-3"></i>
+
+                        <h5>
+                            [[#{index.accesorios}]]
+                        </h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>

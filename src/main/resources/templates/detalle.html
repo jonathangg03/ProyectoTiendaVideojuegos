@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body class="bg-dark text-white">
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<main class="container mt-5">
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <img th:src="${articulo.rutaImagen}"
+                 class="img-fluid rounded border border-danger"
+                 alt="Artículo"/>
+        </div>
+
+        <div class="col-md-6">
+            <h1 class="text-danger" th:text="${articulo.descripcion}"></h1>
+
+            <p class="lead mt-3" th:text="${articulo.detalle}"></p>
+
+            <p>
+                <strong>[[#{articulo.categoria}]]:</strong>
+                <span th:text="${articulo.categoria.descripcion}"></span>
+            </p>
+
+            <p>
+                <strong>[[#{articulo.plataforma}]]:</strong>
+                <span th:text="${articulo.plataforma.descripcion}"></span>
+            </p>
+
+            <h3 class="text-warning mt-4"
+                th:text="${#numbers.formatCurrency(articulo.precio)}"></h3>
+
+            <p>
+                [[#{articulo.existencias}]]:
+                <span th:text="${articulo.existencias}"></span>
+            </p>
+
+            <a th:href="@{/catalogo}" class="btn btn-secondary">
+                [[#{detalle.regresar}]]
+            </a>
+
+            <a th:href="@{/carrito}"
+               class="btn btn-danger">
+                [[#{carrito.agregar}]]
+            </a>
+        </div>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>
