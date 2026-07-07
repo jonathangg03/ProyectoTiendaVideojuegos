@@ -29,11 +29,13 @@ body {
     background-color: #6178bd;
     color: white;
     border: none;
+    transition: all 0.3s ease;
 }
 
 .btn-levelup:hover {
     background-color: #4c63a3;
     color: white;
+    transform: translateY(-2PX);
 }
 
 
