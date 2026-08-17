@@ -1,86 +1,112 @@
 <!DOCTYPE html>
 <!-- Fragmento #1. Se utiliza en el <head> de todas las páginas. Aquí se cargan Bootstrap, FontAwesome, JQuery y demás configuraciones -->
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
-<head th:fragment="head">
-    <title>[[#{aplicacion.titulo}]]</title>
-    <meta charset="UTF-8"/>
+    <head th:fragment="head">
+        <title>[[#{aplicacion.titulo}]]</title>
+        <meta charset="UTF-8"/>
 
-    <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" rel="stylesheet"/>
-    <link th:href="@{/webjars/font-awesome/css/all.css}" rel="stylesheet"/>
+        <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" rel="stylesheet"/>
+        <link th:href="@{/webjars/font-awesome/css/all.css}" rel="stylesheet"/>
 
-    <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
-    <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
-    <script th:src="@{/js/rutinas.js}"></script>
-</head>
+        <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+        <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+        <script th:src="@{/js/rutinas.js}"></script>
+    </head>
 
-<!-- Fragmento #2. Define el encabezado de la aplicación. Contiene logo, buscador, usuario, registro y carrito. -->
-<header th:fragment="header">
+    <!-- Fragmento #2. Define el encabezado de la aplicación. Contiene logo, buscador, usuario, registro y carrito. -->
+    <header th:fragment="header">
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-black py-3">
-        <div class="container-fluid px-4">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-black py-3">
+            <div class="container-fluid px-4">
 
-            <a class="navbar-brand fw-bold text-danger d-flex align-items-center"
-               th:href="@{/}">
-                <i class="fa-solid fa-gamepad me-2 fs-3"></i>
-                <span class="fs-4">[[#{aplicacion.titulo}]]</span>
+                <a class="navbar-brand fw-bold text-danger d-flex align-items-center"
+                   th:href="@{/}">
+                    <i class="fa-solid fa-gamepad me-2 fs-3"></i>
+                    <span class="fs-4">[[#{aplicacion.titulo}]]</span>
+                </a>
+
+                <form class="d-flex mx-auto"
+                      style="width:38%;"
+                      role="search">
+                    <input class="form-control rounded-pill text-center"
+                           type="search"
+                           th:placeholder="#{plantilla.buscar}"/>
+                </form>
+
+                <div class="d-flex align-items-center">
+                    <!-- Usuario NO autenticado -->
+                    <a sec:authorize="!isAuthenticated()"
+                       class="nav-link text-white me-4"
+                       th:href="@{/login}">
+                        <i class="fa-regular fa-user"></i>
+                        [[#{plantilla.login}]]
+                    </a>
+                    <a sec:authorize="!isAuthenticated()"
+                       class="nav-link text-white me-4"
+                       th:href="@{/registro}">
+                        [[#{plantilla.registro}]]
+                    </a>
+                    <!-- Usuario autenticado -->
+                    <span sec:authorize="isAuthenticated()"
+                          class="text-white me-4">
+                        Hola, <span sec:authentication="name"></span>
+                    </span>
+                    <a sec:authorize="isAuthenticated()"
+                       class="nav-link text-white me-4"
+                       th:href="@{/logout}">
+                        Cerrar sesión
+                    </a>
+                    <!-- Carrito: ADMIN y CLIENTE -->
+                    <a sec:authorize="hasAnyRole('ADMIN', 'CLIENTE')"
+                       class="nav-link text-white fs-4"
+                       th:href="@{/carrito}">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </a>
+                </div>
+
+            </div>
+        </nav>
+        <div sec:authorize="hasRole('ADMIN')"
+             class="bg-dark text-center py-2">
+            <a class="text-white text-decoration-none me-4"
+               th:href="@{/articulo}">
+                Artículos
+            </a>
+            <a class="text-white text-decoration-none me-4"
+               th:href="@{/categoria}">
+                Categorías
+            </a>
+            <a class="text-white text-decoration-none"
+               th:href="@{/plataforma}">
+                Plataformas
+            </a>
+        </div>
+        <section class="text-center py-4"
+                 style="background: linear-gradient(180deg, #8b0000, #260000);">
+
+            <a th:href="@{/}" class="text-decoration-none">
+                <div class="d-inline-block bg-black border border-danger rounded-4 px-5 py-3 shadow">
+                    <h1 class="text-danger fw-bold mb-0">
+                        <i class="fa-solid fa-bolt"></i>
+                        [[#{aplicacion.titulo}]]
+                    </h1>
+                </div>
             </a>
 
-            <form class="d-flex mx-auto"
-                  style="width:38%;"
-                  role="search">
-                <input class="form-control rounded-pill text-center"
-                       type="search"
-                       th:placeholder="#{plantilla.buscar}"/>
-            </form>
+        </section>
 
-            <div class="d-flex align-items-center">
+    </header>
 
-                <a class="nav-link text-white me-4"
-                   th:href="@{/login}">
-                    <i class="fa-regular fa-user"></i>
-                    [[#{plantilla.login}]]
-                </a>
+    <!-- Fragmento #3. Pie de página. -->
+    <footer th:fragment="footer"
+            class="bg-black text-white text-center p-3 mt-5">
 
-                <a class="nav-link text-white me-4"
-                   th:href="@{/registro}">
-                    [[#{plantilla.registro}]]
-                </a>
+        <p class="mb-0">
+            [[#{plantilla.derechos}]] &copy;
+        </p>
 
-                <a class="nav-link text-white fs-4"
-                   th:href="@{/carrito}">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                </a>
-
-            </div>
-
-        </div>
-    </nav>
-
-    <section class="text-center py-4"
-             style="background: linear-gradient(180deg, #8b0000, #260000);">
-
-        <a th:href="@{/}" class="text-decoration-none">
-            <div class="d-inline-block bg-black border border-danger rounded-4 px-5 py-3 shadow">
-                <h1 class="text-danger fw-bold mb-0">
-                    <i class="fa-solid fa-bolt"></i>
-                    [[#{aplicacion.titulo}]]
-                </h1>
-            </div>
-        </a>
-
-    </section>
-
-</header>
-
-<!-- Fragmento #3. Pie de página. -->
-<footer th:fragment="footer"
-        class="bg-black text-white text-center p-3 mt-5">
-
-    <p class="mb-0">
-        [[#{plantilla.derechos}]] &copy;
-    </p>
-
-</footer>
+    </footer>
 
 </html>
