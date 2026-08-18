@@ -1,46 +1,45 @@
 package com.levelupstore.service;
 
-import com.levelupstore.domain.Articulo;
-import com.levelupstore.repository.ArticuloRepository;
-import java.util.List;
-import java.util.Optional;
+import com.levelupstore.domain.*;
+import com.levelupstore.repository.*;
+import java.util.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ArticuloService {
 
-    private final ArticuloRepository articuloRepository;
+    private final ArticuloRepository r;
 
-    public ArticuloService(ArticuloRepository articuloRepository) {
-        this.articuloRepository = articuloRepository;
+    public ArticuloService(ArticuloRepository r) {
+        this.r = r;
     }
 
     @Transactional(readOnly = true)
-    public List<Articulo> getArticulos(boolean activo) {
-        if (activo) {
-            return articuloRepository.findByActivoTrue();
+    public List<Articulo> getArticulos(boolean a) {
+        return a ? r.findByActivoTrue() : r.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public List<Articulo> getDestacados() {
+        return r.findByActivoTrueAndDestacadoTrue();
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Articulo> getArticulo(Integer id) {
+        return r.findById(id);
+    }
+
+    @Transactional
+    public void save(Articulo a) {
+        r.save(a);
+    }
+
+    @Transactional
+    public void delete(Integer id) {
+        if (!r.existsById(id)) {
+            throw new IllegalArgumentException("Artículo inexistente");
         }
-        return articuloRepository.findAll();
-    }
-
-    @Transactional(readOnly = true)
-    public List<Articulo> getArticulosDestacados() {
-        return articuloRepository.findByDestacadoTrue();
-    }
-
-    @Transactional(readOnly = true)
-    public Optional<Articulo> getArticulo(Integer idArticulo) {
-        return articuloRepository.findById(idArticulo);
-    }
-
-    @Transactional
-    public void save(Articulo articulo) {
-        articuloRepository.save(articulo);
-    }
-
-    @Transactional
-    public void delete(Integer idArticulo) {
-        articuloRepository.deleteById(idArticulo);
+        r.deleteById(id);
     }
 }

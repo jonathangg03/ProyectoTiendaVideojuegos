@@ -1,38 +1,68 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
-
-<head th:replace="~{general/fragmentos :: head}"></head>
-
-<body class="bg-dark text-white">
-
-<header th:replace="~{general/fragmentos :: header}"></header>
-
-<main class="container mt-5 text-center">
-
-    <div class="card bg-black text-white border-danger p-5">
-
-        <h1 class="text-danger">
-            [[#{carrito.titulo}]]
-        </h1>
-
-        <p class="lead mt-3">
-            [[#{carrito.descripcion}]]
-        </p>
-
-        <p>
-            [[#{carrito.proximamente}]]
-        </p>
-
-        <a th:href="@{/catalogo}" class="btn btn-danger mt-3">
-            [[#{carrito.seguir}]]
-        </a>
-
-    </div>
-
-</main>
-
-<footer th:replace="~{general/fragmentos :: footer}"></footer>
-
-</body>
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+>
+  <head th:replace="~{general/fragmentos :: head}"></head>
+  <body>
+    <header th:replace="~{general/fragmentos :: header}"></header>
+    <section th:replace="~{general/fragmentos :: toast}"></section>
+    <main class="container py-5">
+      <h1>Carrito</h1>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Artículo</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="i:${items}">
+            <td th:text="${i.articulo.descripcion}"></td>
+            <td th:text="${#numbers.formatCurrency(i.precioHistorico)}"></td>
+            <td>
+              <form
+                class="d-flex"
+                th:action="@{/carrito/actualizar}"
+                method="post"
+              >
+                <input
+                  type="hidden"
+                  name="idArticulo"
+                  th:value="${i.articulo.idArticulo}"
+                /><input
+                  class="form-control"
+                  style="width: 90px"
+                  type="number"
+                  name="cantidad"
+                  min="1"
+                  th:max="${i.articulo.existencias}"
+                  th:value="${i.cantidad}"
+                /><button class="btn btn-warning">Actualizar</button>
+              </form>
+            </td>
+            <td th:text="${#numbers.formatCurrency(i.subtotal)}"></td>
+            <td>
+              <form
+                th:action="@{/carrito/eliminar/{id}(id=${i.articulo.idArticulo})}"
+                method="post"
+              >
+                <button class="btn btn-danger">Eliminar</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Total: [[${#numbers.formatCurrency(total)}]]</h3>
+      <a class="btn btn-secondary" th:href="@{/catalogo}">Seguir comprando</a>
+      <form class="d-inline" th:action="@{/carrito/confirmar}" method="post">
+        <button class="btn btn-success" th:disabled="${#lists.isEmpty(items)}">
+          Confirmar compra
+        </button>
+      </form>
+    </main>
+  </body>
 </html>

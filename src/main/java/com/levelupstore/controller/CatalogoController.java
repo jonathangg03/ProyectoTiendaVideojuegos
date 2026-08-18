@@ -1,52 +1,35 @@
 package com.levelupstore.controller;
 
-import com.levelupstore.service.ArticuloService;
-import com.levelupstore.service.CategoriaService;
-import com.levelupstore.service.PlataformaService;
+import com.levelupstore.service.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 public class CatalogoController {
 
-    private final ArticuloService articuloService;
-    private final CategoriaService categoriaService;
-    private final PlataformaService plataformaService;
+    private final ArticuloService a;
+    private final CategoriaService c;
+    private final PlataformaService p;
 
-    public CatalogoController(ArticuloService articuloService,
-            CategoriaService categoriaService,
-            PlataformaService plataformaService) {
-        this.articuloService = articuloService;
-        this.categoriaService = categoriaService;
-        this.plataformaService = plataformaService;
+    public CatalogoController(ArticuloService a, CategoriaService c, PlataformaService p) {
+        this.a = a;
+        this.c = c;
+        this.p = p;
     }
 
     @GetMapping("/catalogo")
-    public String catalogo(Model model) {
-        model.addAttribute("articulos", articuloService.getArticulos(true));
-        model.addAttribute("categorias", categoriaService.getCategorias(true));
-        model.addAttribute("plataformas", plataformaService.getPlataformas(true));
+    String catalogo(Model m) {
+        m.addAttribute("articulos", a.getArticulos(true));
+        m.addAttribute("categorias", c.getCategorias(true));
+        m.addAttribute("plataformas", p.getPlataformas(true));
         return "catalogo";
     }
 
-    @GetMapping("/catalogo/detalle/{idArticulo}")
-    public String detalle(@PathVariable("idArticulo") Integer idArticulo,
-            Model model) {
-        var articulo = articuloService.getArticulo(idArticulo);
-
-        if (articulo.isPresent()) {
-            model.addAttribute("articulo", articulo.get());
-            return "detalle";
-        }
-
-        return "redirect:/catalogo";
-
-    }
-
-    @GetMapping("/carrito")
-    public String carrito() {
-        return "carrito";
+    @GetMapping("/catalogo/detalle/{id}")
+    String detalle(@PathVariable Integer id, Model m) {
+        m.addAttribute("articulo", a.getArticulo(id).orElseThrow());
+        return "detalle";
     }
 }
+

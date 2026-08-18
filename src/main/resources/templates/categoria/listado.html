@@ -1,16 +1,50 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
-
-    <head th:replace="~{general/fragmentos :: head}"></head>
-
-    <body>
-        <header th:replace="~{general/fragmentos :: header}"></header>
-
-        <section th:replace="~{categoria/fragmentos :: agregar}"></section>
-        <section th:replace="~{categoria/fragmentos :: listado}"></section>
-        <section th:replace="~{categoria/fragmentos :: confirmarEliminar}"></section>
-        
-        <footer th:replace="~{general/fragmentos :: footer}"></footer>
-    </body>
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+>
+  <head th:replace="~{general/fragmentos :: head}"></head>
+  <body>
+    <header th:replace="~{general/fragmentos :: header}"></header>
+    <main class="container py-5">
+      <h1>Categorias</h1>
+      <form class="card p-3 mb-4" action="/categoria/guardar" method="post">
+        <input
+          class="form-control mb-2"
+          name="descripcion"
+          placeholder="descripcion"
+        /><input
+          class="form-control mb-2"
+          name="rutaImagen"
+          placeholder="rutaImagen"
+        /><label><input type="checkbox" name="activo" checked /> Activo</label
+        ><button class="btn btn-danger mt-2">Guardar</button>
+      </form>
+      <table class="table">
+        <tr>
+          <th>ID</th>
+          <th>Descripción</th>
+          <th></th>
+        </tr>
+        <tr th:each="x:${categorias}">
+          <td th:text="${x.idCategoria}"></td>
+          <td th:text="${x.descripcion}"></td>
+          <td>
+            <a
+              class="btn btn-warning"
+              th:href="@{/categoria/modificar/{id}(id=${x.idCategoria})}"
+              >Editar</a
+            >
+            <form class="d-inline" action="/categoria/eliminar" method="post">
+              <input
+                type="hidden"
+                name="idCategoria"
+                th:value="${x.idCategoria}"
+              /><button class="btn btn-danger">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      </table>
+    </main>
+  </body>
 </html>

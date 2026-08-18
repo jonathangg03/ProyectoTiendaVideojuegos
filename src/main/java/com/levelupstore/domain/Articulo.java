@@ -1,6 +1,7 @@
 package com.levelupstore.domain;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import lombok.Data;
@@ -10,39 +11,43 @@ import lombok.Data;
 @Table(name = "articulo")
 public class Articulo implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_articulo")
     private Integer idArticulo;
-
-    @Column(unique = true, nullable = false, length = 75)
+    
+    @NotBlank
+    @Size(max = 75)
+    @Column(nullable = false, unique = true, length = 75)
     private String descripcion;
-
+    
     @Column(columnDefinition = "TEXT")
     private String detalle;
-
-    @Column(precision = 12, scale = 2)
+    
+    @NotNull
+    @DecimalMin("0.0")
+    @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal precio;
-
+    
+    @NotNull
+    @Min(0)
+    @Column(nullable = false)
     private Integer existencias;
-
+    
     @Column(name = "ruta_imagen", length = 1024)
     private String rutaImagen;
-
+    
     private boolean destacado;
-
+    
     private boolean activo;
-
-    // Relación Muchos a Uno con Categoría
+    
+    @NotNull
     @ManyToOne
-    @JoinColumn(name = "id_categoria")
+    @JoinColumn(name = "id_categoria", nullable = false)
     private Categoria categoria;
-
-    // Relación Muchos a Uno con Plataforma
+    
+    @NotNull
     @ManyToOne
-    @JoinColumn(name = "id_plataforma")
+    @JoinColumn(name = "id_plataforma", nullable = false)
     private Plataforma plataforma;
-
 }

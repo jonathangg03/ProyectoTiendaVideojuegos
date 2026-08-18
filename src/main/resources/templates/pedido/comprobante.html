@@ -1,0 +1,33 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+>
+  <head th:replace="~{general/fragmentos :: head}"></head>
+  <body>
+    <header th:replace="~{general/fragmentos :: header}"></header>
+    <main class="container py-5">
+      <h1>Comprobante # [[${pedido.idPedido}]]</h1>
+      <p>Fecha: [[${#temporals.format(pedido.fecha,'dd/MM/yyyy HH:mm')}]]</p>
+      <p>Estado: [[${pedido.estado}]]</p>
+      <table class="table">
+        <tr>
+          <th>Artículo</th>
+          <th>Cantidad</th>
+          <th>Precio</th>
+          <th>Subtotal</th>
+        </tr>
+        <tr th:each="d:${pedido.detalles}">
+          <td th:text="${d.articulo.descripcion}"></td>
+          <td th:text="${d.cantidad}"></td>
+          <td th:text="${#numbers.formatCurrency(d.precioHistorico)}"></td>
+          <td th:text="${#numbers.formatCurrency(d.subtotal)}"></td>
+        </tr>
+      </table>
+      <h3>Total: [[${#numbers.formatCurrency(pedido.total)}]]</h3>
+      <button class="btn btn-secondary" onclick="window.print()">
+        Imprimir
+      </button>
+    </main>
+  </body>
+</html>

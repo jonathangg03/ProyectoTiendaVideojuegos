@@ -1,15 +1,29 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
-
-<head th:replace="~{general/fragmentos :: head}"></head>
-
-<body>
-
-<header th:replace="~{general/fragmentos :: header}"></header>
-
-<section th:replace="~{plataforma/fragmentos :: editar}"></section>
-<footer th:replace="~{general/fragmentos :: footer}"></footer>
-
-</body>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+>
+  <head th:replace="~{general/fragmentos :: head}"></head>
+  <body>
+    <header th:replace="~{general/fragmentos :: header}"></header>
+    <main class="container py-5">
+      <form
+        class="card p-4"
+        th:action="@{/plataforma/guardar}"
+        th:object="${plataforma}"
+        method="post"
+      >
+        <input type="hidden" th:field="*{idPlataforma}" /><input
+          class="form-control mb-2"
+          th:field="*{descripcion}"
+          placeholder="descripcion"
+        /><input
+          class="form-control mb-2"
+          th:field="*{rutaImagen}"
+          placeholder="rutaImagen"
+        /><label><input type="checkbox" th:field="*{activo}" /> Activo</label
+        ><button class="btn btn-warning mt-3">Guardar cambios</button>
+      </form>
+    </main>
+  </body>
 </html>

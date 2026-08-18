@@ -1,55 +1,48 @@
 package com.levelupstore.controller;
 
 import com.levelupstore.domain.Categoria;
-import com.levelupstore.service.CategoriaService;
-import java.util.Optional;
+import com.levelupstore.service.*;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/categoria")
 public class CategoriaController {
 
-    private final CategoriaService categoriaService;
+    private final CategoriaService s;
 
-    public CategoriaController(CategoriaService categoriaService) {
-        this.categoriaService = categoriaService;
+    public CategoriaController(CategoriaService s) {
+        this.s = s;
     }
 
     @GetMapping("/listado")
-    public String listado(Model model) {
-        var categorias = categoriaService.getCategorias(false);
-        model.addAttribute("categorias", categorias);
-        model.addAttribute("totalCategorias", categorias.size());
-        return "/categoria/listado";
+    String listado(Model m) {
+        var x = s.getCategorias(false);
+        m.addAttribute("categorias", x);
+        m.addAttribute("totalCategorias", x.size());
+        return "categoria/listado";
     }
 
     @PostMapping("/guardar")
-    public String guardar(Categoria categoria) {
-        categoriaService.save(categoria);
+    String guardar(@Valid Categoria x, BindingResult b) {
+        if (!b.hasErrors()) {
+            s.save(x);
+        }
         return "redirect:/categoria/listado";
     }
 
-    @GetMapping("/modificar/{idCategoria}")
-    public String modificar(@PathVariable("idCategoria") Integer idCategoria, Model model) {
-        Optional<Categoria> categoria = categoriaService.getCategoria(idCategoria);
-
-        if (categoria.isPresent()) {
-            model.addAttribute("categoria", categoria.get());
-            return "/categoria/modifica";
-        }
-
-        return "redirect:/categoria/listado";
+    @GetMapping("/modificar/{id}")
+    String modificar(@PathVariable Integer id, Model m) {
+        m.addAttribute("categoria", s.getCategoria(id).orElseThrow());
+        return "categoria/modifica";
     }
 
     @PostMapping("/eliminar")
-    public String eliminar(@RequestParam Integer idCategoria) {
-        categoriaService.delete(idCategoria);
+    String eliminar(@RequestParam Integer idCategoria) {
+        s.delete(idCategoria);
         return "redirect:/categoria/listado";
     }
 }

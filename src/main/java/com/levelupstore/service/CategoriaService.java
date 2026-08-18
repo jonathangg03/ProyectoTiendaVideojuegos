@@ -1,40 +1,40 @@
 package com.levelupstore.service;
 
-import com.levelupstore.domain.Categoria;
-import com.levelupstore.repository.CategoriaRepository;
-import java.util.List;
-import java.util.Optional;
+import com.levelupstore.domain.*;
+import com.levelupstore.repository.*;
+import java.util.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class CategoriaService {
-    private final CategoriaRepository categoriaRepository;
 
-    public CategoriaService(CategoriaRepository categoriaRepository) {
-        this.categoriaRepository = categoriaRepository;
+    private final CategoriaRepository r;
+
+    public CategoriaService(CategoriaRepository r) {
+        this.r = r;
     }
 
     @Transactional(readOnly = true)
-    public List<Categoria> getCategorias(boolean activo) {
-        if (activo) {
-            return categoriaRepository.findByActivoTrue();
+    public List<Categoria> getCategorias(boolean a) {
+        return a ? r.findByActivoTrue() : r.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Categoria> getCategoria(Integer id) {
+        return r.findById(id);
+    }
+
+    @Transactional
+    public void save(Categoria a) {
+        r.save(a);
+    }
+
+    @Transactional
+    public void delete(Integer id) {
+        if (!r.existsById(id)) {
+            throw new IllegalArgumentException("Categoría inexistente");
         }
-        return categoriaRepository.findAll();
-    }
-
-    @Transactional(readOnly = true)
-    public Optional<Categoria> getCategoria(Integer idCategoria) {
-        return categoriaRepository.findById(idCategoria);
-    }
-
-    @Transactional
-    public void save(Categoria categoria) {
-        categoriaRepository.save(categoria);
-    }
-
-    @Transactional
-    public void delete(Integer idCategoria) {
-        categoriaRepository.deleteById(idCategoria);
+        r.deleteById(id);
     }
 }

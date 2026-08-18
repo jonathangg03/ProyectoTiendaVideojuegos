@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<!-- Selección del usuario -->
+<section th:fragment="seleccionarUsuario">
+
+    <div class="card mb-4 border-danger">
+
+        <div class="card-header bg-danger text-white">
+
+            <h5 class="mb-0">
+                <i class="fa-solid fa-user-check"></i>
+                Seleccionar usuario
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <form th:action="@{/usuario-rol/seleccionar}"
+                  method="get"
+                  class="row g-3 align-items-end">
+
+                <div class="col-md-8">
+
+                    <label for="idUsuario"
+                           class="form-label">
+                        Usuario
+                    </label>
+
+                    <select id="idUsuario"
+                            name="idUsuario"
+                            class="form-select"
+                            required>
+
+                        <option value="">
+                            Seleccione un usuario
+                        </option>
+
+                        <option th:each="usuario : ${usuarios}"
+                                th:value="${usuario.idUsuario}"
+                                th:selected="${usuarioSeleccionado != null
+                                    and usuario.idUsuario
+                                    == usuarioSeleccionado.idUsuario}">
+
+                            [[${usuario.username}]]
+                            -
+                            [[${usuario.nombre}]]
+                            [[${usuario.apellidos}]]
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <button type="submit"
+                            class="btn btn-danger w-100">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Consultar
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- Administración de roles -->
+<section th:fragment="administrarRoles">
+
+    <div class="row">
+
+        <!-- Información del usuario -->
+        <div class="col-lg-4 mb-4">
+
+            <div class="card h-100 border-info">
+
+                <div class="card-header bg-info text-dark">
+
+                    <h5 class="mb-0">
+                        <i class="fa-solid fa-user"></i>
+                        Usuario seleccionado
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        <strong>Usuario:</strong>
+                        [[${usuarioSeleccionado.username}]]
+                    </p>
+
+                    <p>
+                        <strong>Nombre:</strong>
+                        [[${usuarioSeleccionado.nombre}]]
+                        [[${usuarioSeleccionado.apellidos}]]
+                    </p>
+
+                    <p>
+                        <strong>Correo:</strong>
+                        [[${usuarioSeleccionado.correo}]]
+                    </p>
+
+                    <p>
+                        <strong>Estado:</strong>
+
+                        <span th:if="${usuarioSeleccionado.activo}"
+                              class="badge bg-success">
+                            Activo
+                        </span>
+
+                        <span th:unless="${usuarioSeleccionado.activo}"
+                              class="badge bg-secondary">
+                            Inactivo
+                        </span>
+
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Roles asignados -->
+        <div class="col-lg-4 mb-4">
+
+            <div class="card h-100 border-warning">
+
+                <div class="card-header bg-warning text-dark">
+
+                    <h5 class="mb-0">
+                        <i class="fa-solid fa-user-shield"></i>
+                        Roles asignados
+                    </h5>
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    <div th:if="${rolesAsignados == null
+                             or rolesAsignados.isEmpty()}"
+                         class="p-4 text-center">
+
+                        El usuario no tiene roles asignados.
+
+                    </div>
+
+                    <div class="list-group list-group-flush"
+                         th:if="${rolesAsignados != null
+                            and !rolesAsignados.isEmpty()}">
+
+                        <div th:each="rol : ${rolesAsignados}"
+                             class="list-group-item
+                                    bg-dark
+                                    text-white
+                                    d-flex
+                                    justify-content-between
+                                    align-items-center">
+
+                            <span>
+                                <i class="fa-solid fa-shield"></i>
+                                [[${rol.rol}]]
+                            </span>
+
+                            <form th:action="
+                                    @{/usuario-rol/eliminar}"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="idUsuario"
+                                       th:value="${
+                                         usuarioSeleccionado.idUsuario
+                                       }"/>
+
+                                <input type="hidden"
+                                       name="idRol"
+                                       th:value="${rol.idRol}"/>
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-danger"
+                                        title="Eliminar rol">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Roles disponibles -->
+        <div class="col-lg-4 mb-4">
+
+            <div class="card h-100 border-success">
+
+                <div class="card-header bg-success text-white">
+
+                    <h5 class="mb-0">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Roles disponibles
+                    </h5>
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    <div th:if="${rolesDisponibles == null
+                             or rolesDisponibles.isEmpty()}"
+                         class="p-4 text-center">
+
+                        Todos los roles están asignados.
+
+                    </div>
+
+                    <div class="list-group list-group-flush"
+                         th:if="${rolesDisponibles != null
+                            and !rolesDisponibles.isEmpty()}">
+
+                        <div th:each="rol : ${rolesDisponibles}"
+                             class="list-group-item
+                                    bg-dark
+                                    text-white
+                                    d-flex
+                                    justify-content-between
+                                    align-items-center">
+
+                            <span>
+                                <i class="fa-solid fa-shield"></i>
+                                [[${rol.rol}]]
+                            </span>
+
+                            <form th:action="
+                                    @{/usuario-rol/agregar}"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="idUsuario"
+                                       th:value="${
+                                         usuarioSeleccionado.idUsuario
+                                       }"/>
+
+                                <input type="hidden"
+                                       name="idRol"
+                                       th:value="${rol.idRol}"/>
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-success"
+                                        title="Asignar rol">
+
+                                    <i class="fa-solid fa-plus"></i>
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

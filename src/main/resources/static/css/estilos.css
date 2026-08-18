@@ -1,42 +1,26 @@
-body {
-    background: linear-gradient(#aa1b0d, #080808);
-    color: #ffffff;
-    min-height: 100vh;
+body{
+    background:linear-gradient(#510a05,#080808);
+    color:#fff;
+    min-height:100vh
 }
-
-.navbar-levelup {
-    background-color: #050505;
+.card{
+    background:#171717;
+    color:#fff;
+    border-color:#dc3545
 }
-
-.logo-text {
-    color: #e60012 !important;
-    font-weight: bold;
+.table{
+    --bs-table-bg:#171717;
+    --bs-table-color:#fff
 }
-
-.contenedor-principal {
-    min-height: 70vh;
-    padding-top: 40px;
+.navbar{
+    background:#050505
 }
-
-.panel-levelup {
-    background-color: #222;
-    border-radius: 12px;
-    padding: 30px;
-    box-shadow: 0 4px 10px #000;
+.product-img{
+    height:210px;
+    object-fit:cover
 }
-
-.btn-levelup {
-    background-color: #6178bd;
-    color: white;
-    border: none;
-    transition: all 0.3s ease;
+.footer{
+    background:#050505
 }
-
-.btn-levelup:hover {
-    background-color: #4c63a3;
-    color: white;
-    transform: translateY(-2PX);
-}
-
 
 

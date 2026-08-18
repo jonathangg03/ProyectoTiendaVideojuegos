@@ -1,11 +1,7 @@
 package com.levelupstore.domain;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import lombok.Data;
 
@@ -14,14 +10,18 @@ import lombok.Data;
 @Table(name = "categoria")
 public class Categoria implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_categoria")
     private Integer idCategoria;
-
+    
+    @NotBlank
+    @Size(max = 50)
+    @Column(nullable = false, unique = true, length = 50)
     private String descripcion;
+    
+    @Column(name = "ruta_imagen", length = 1024)
     private String rutaImagen;
+    
     private boolean activo;
 }

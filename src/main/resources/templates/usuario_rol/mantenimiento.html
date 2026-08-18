@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<section th:replace="~{general/fragmentos :: toast}"></section>
+
+<main class="container py-5">
+
+    <div class="mb-4">
+        <h1 class="text-danger">
+            <i class="fa-solid fa-users-gear"></i>
+            Gestión de roles
+        </h1>
+
+        <p>
+            Seleccione un usuario para consultar y administrar sus roles.
+        </p>
+    </div>
+
+    <section th:replace="~{usuario_rol/fragmentos :: seleccionarUsuario}"></section>
+
+    <section th:if="${usuarioSeleccionado != null}">
+        <div th:replace="~{usuario_rol/fragmentos :: administrarRoles}"></div>
+    </section>
+
+</main>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+
+</html>

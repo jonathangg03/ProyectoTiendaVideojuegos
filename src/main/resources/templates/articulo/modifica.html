@@ -1,16 +1,58 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
-
-<head th:replace="~{general/fragmentos :: head}"></head>
-
-<body>
-
-<header th:replace="~{general/fragmentos :: header}"></header>
-
-<section th:replace="~{articulo/fragmentos :: editar}"></section>
-
-<footer th:replace="~{general/fragmentos :: footer}"></footer>
-
-</body>
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+>
+  <head th:replace="~{general/fragmentos :: head}"></head>
+  <body>
+    <header th:replace="~{general/fragmentos :: header}"></header>
+    <main class="container py-5">
+      <form
+        class="card p-4"
+        th:action="@{/articulo/guardar}"
+        th:object="${articulo}"
+        method="post"
+      >
+        <input type="hidden" th:field="*{idArticulo}" /><select
+          class="form-select mb-2"
+          th:field="*{categoria.idCategoria}"
+        >
+          <option
+            th:each="c:${categorias}"
+            th:value="${c.idCategoria}"
+            th:text="${c.descripcion}"
+          ></option></select
+        ><select class="form-select mb-2" th:field="*{plataforma.idPlataforma}">
+          <option
+            th:each="p:${plataformas}"
+            th:value="${p.idPlataforma}"
+            th:text="${p.descripcion}"
+          ></option></select
+        ><input
+          class="form-control mb-2"
+          th:field="*{descripcion}"
+          placeholder="descripcion"
+        /><input
+          class="form-control mb-2"
+          th:field="*{detalle}"
+          placeholder="detalle"
+        /><input
+          class="form-control mb-2"
+          th:field="*{precio}"
+          placeholder="precio"
+        /><input
+          class="form-control mb-2"
+          th:field="*{existencias}"
+          placeholder="existencias"
+        /><input
+          class="form-control mb-2"
+          th:field="*{rutaImagen}"
+          placeholder="rutaImagen"
+        /><label
+          ><input type="checkbox" th:field="*{destacado}" /> Destacado</label
+        ><label><input type="checkbox" th:field="*{activo}" /> Activo</label
+        ><button class="btn btn-warning mt-3">Guardar cambios</button>
+      </form>
+    </main>
+  </body>
 </html>
